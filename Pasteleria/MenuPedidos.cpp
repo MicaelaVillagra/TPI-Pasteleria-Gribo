@@ -5,12 +5,10 @@ using namespace std;
 
 MenuPedidos::MenuPedidos(): Menu(6){
 
-    setItem(1,"Cargar cabecera de pedido");
-    setItem(2,"Cargar detalle de pedido");
-    setItem(3,"Listar cabeceras de pedidos");
-    setItem(4,"Listar detalles de pedidos");
-    setItem(5,"Dar de baja una cabecera de pedido");
-    setItem(6,"Dar de baja un detalle de pedido");
+    setItem(1,"Cargar Cabecera y Detalle de pedidos");
+    setItem(2,"Listar Cabecera y Detalle de pedidos");
+    setItem(3,"Dar de baja una cabecera de pedido");
+    setItem(4,"Dar de baja un detalle de pedido");
 }
 
 void MenuPedidos::run(){
@@ -27,8 +25,10 @@ void MenuPedidos::run(){
         {
             CabeceraPedido obj;
             obj.Cargar();
-            if(_archivoCabecera.buscarRegistro(obj.getIDCabecera()) >= 0){
-                cout << "Ya existe una cabecera con ese ID." << endl;
+            int cantReg = _archivoCabecera.contarRegistro();
+            obj.setIDPedido(cantReg);
+            if(_archivoCabecera.buscarRegistro(obj.getIDPedido()) >= 0){
+                cout << "Ya existe un pedido con ese ID." << endl;
             }
             else if(_archivoCabecera.grabarRegistro(obj)){
                 cout << "Cabecera guardada." << endl;
@@ -36,14 +36,15 @@ void MenuPedidos::run(){
             else{
                 cout << "No se pudo guardar la cabecera." << endl;
             }
-            break;
-        }
-        case 2:
-        {
-            DetallePedido obj;
-            obj.Cargar();
 
-            if(_archivoDetalle.buscarRegistro(obj.getIDDetalle()) >= 0){
+///         ***************
+
+            cout<<" INCLUYA UN DETALLE A ESTA CABECERA "<<endl;
+            DetallePedido obj2;
+            obj2.Cargar();
+            int cantReg2 = _archivoDetalle.contarRegistro();
+            obj2.setIDPedido(cantReg2);
+            if(_archivoDetalle.buscarRegistro(obj2.getIDPedido()) >= 0){
                 cout<<"Ya existe un detalle con ese ID"<<endl;
                 break;
             }
@@ -51,7 +52,7 @@ void MenuPedidos::run(){
             int cantCabeceras=_archivoCabecera.contarRegistro();
             for(int i=0; i<cantCabeceras; i++){
                 CabeceraPedido cab=_archivoCabecera.leerRegistro(i);
-                if(cab.getEstado() == true && cab.getIDPedido() == obj.getIDPedido()){
+                if(cab.getEstado() == true && cab.getIDPedido() == obj2.getIDPedido()){
                     existePedido = true;
                 }
             }
@@ -59,7 +60,7 @@ void MenuPedidos::run(){
                 cout<<"No existe un pedido con ese ID"<<endl;
                 break;
             }
-            int posProd=_archivoProductos.buscarRegistro(obj.getIDProducto());
+            int posProd=_archivoProductos.buscarRegistro(obj2.getIDProducto());
             if(posProd < 0){
                 cout<<"No existe un producto con ese ID"<< endl;
                 break;
@@ -69,16 +70,16 @@ void MenuPedidos::run(){
                 cout<<"Ese producto esta dado de baja"<< endl;
                 break;
             }
-            if(obj.getCantidad() <= 0){
+            if(obj2.getCantidad() <= 0){
                 cout<<"La cantidad debe ser mayor a 0 (cero)"<< endl;
                 break;
             }
-            if(obj.getCantidad() > prod.getStock()){
+            if(obj2.getCantidad() > prod.getStock()){
                 cout<<"Stock insuficiente. Stock disponible:"<< prod.getStock()<< endl;
                 break;
             }
-            if(_archivoDetalle.grabarRegistro(obj)){
-                prod.setStock(prod.getStock() - obj.getCantidad());
+            if(_archivoDetalle.grabarRegistro(obj2)){
+                prod.setStock(prod.getStock() - obj2.getCantidad());
                 _archivoProductos.modificarRegistro(prod, posProd);
                 cout<<"Detalle guardado. Nuevo stock: "<< prod.getStock()<<endl;
             }
@@ -87,22 +88,20 @@ void MenuPedidos::run(){
             }
             break;
         }
-        case 3:
+        case 2:
         {
+            cout<<"*******CABECERA*******"<<endl;
             _archivoCabecera.listarReg();
-            break;
-        }
-        case 4:
-        {
+            cout<<endl<<"*******DETALLE*******"<<endl;
             _archivoDetalle.listarReg();
             break;
         }
-        case 5:
+        case 3:
         {
             _archivoCabecera.bajaRegistro();
             break;
         }
-        case 6:
+        case 4:
         {
             _archivoDetalle.bajaRegistro();
             break;
