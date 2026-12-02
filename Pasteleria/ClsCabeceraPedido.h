@@ -3,10 +3,11 @@
 #pragma once
 #include "Fecha.h"
 
+
 class CabeceraPedido{
 private:
     int _IDPedido;
-    int _idCabecera;
+   // int _idCabecera;
     int _idEmpleado;
     int _idCliente;
     Fecha _fechaEncargo;
@@ -15,7 +16,7 @@ private:
     int _estadoPedido;
 public:
     void setIDPedido (int id);
-    void setIDCabecera(int id);
+   // void setIDCabecera(int id);
     void setIDEmpleado (int id);
     void setIDCliente (int id);
     void setFechaEncargo(Fecha f);
@@ -23,7 +24,7 @@ public:
     void setEstado (bool estado);
     void setEstadoPedido(int ep);
     int getIDPedido ();
-    int getIDCabecera ();
+  //  int getIDCabecera ();
     int getIDEmpleado ();
     int getIDCliente ();
     Fecha getFechaEncargo();
