@@ -3,12 +3,11 @@
 
 using namespace std;
 
-MenuPedidos::MenuPedidos(): Menu(6){
+MenuPedidos::MenuPedidos(): Menu(3){
 
     setItem(1,"Cargar Cabecera y Detalle de pedidos");
     setItem(2,"Listar Cabecera y Detalle de pedidos");
-    setItem(3,"Dar de baja una cabecera de pedido");
-    setItem(4,"Dar de baja un detalle de pedido");
+    setItem(3,"Dar de baja una Cabecera y Detalle de pedido");
 }
 
 void MenuPedidos::run(){
@@ -26,7 +25,7 @@ void MenuPedidos::run(){
             CabeceraPedido obj;
             obj.Cargar();
             int cantReg = _archivoCabecera.contarRegistro();
-            obj.setIDPedido(cantReg);
+            obj.setIDPedido(cantReg+1);
             if(_archivoCabecera.buscarRegistro(obj.getIDPedido()) >= 0){
                 cout << "Ya existe un pedido con ese ID." << endl;
             }
@@ -43,7 +42,7 @@ void MenuPedidos::run(){
             DetallePedido obj2;
             obj2.Cargar();
             int cantReg2 = _archivoDetalle.contarRegistro();
-            obj2.setIDPedido(cantReg2);
+            obj2.setIDPedido(cantReg2+1);
             if(_archivoDetalle.buscarRegistro(obj2.getIDPedido()) >= 0){
                 cout<<"Ya existe un detalle con ese ID"<<endl;
                 break;
@@ -99,10 +98,6 @@ void MenuPedidos::run(){
         case 3:
         {
             _archivoCabecera.bajaRegistro();
-            break;
-        }
-        case 4:
-        {
             _archivoDetalle.bajaRegistro();
             break;
         }
