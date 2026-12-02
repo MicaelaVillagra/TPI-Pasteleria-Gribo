@@ -13,7 +13,7 @@ CabeceraPedido ArchivoCabeceraPedidos::leerRegistro(int pos){
     CabeceraPedido obj;
     if (p==nullptr){
         cout<<"NO SE PUEDE."<<endl;
-        obj.setIDCabecera(-1);
+        obj.setIDPedido(-1);
         return obj;
     }
     fseek(p,pos * sizeof obj, 0);
@@ -46,7 +46,7 @@ int ArchivoCabeceraPedidos::buscarRegistro(int id){
     int cantReg = contarRegistro();
     for(int i=0; i<cantReg; i++){
         CabeceraPedido obj = leerRegistro(i);
-        if(obj.getIDCabecera() == id) return i;
+        if(obj.getIDPedido() == id) return i;
     }
     return -1;
 }
