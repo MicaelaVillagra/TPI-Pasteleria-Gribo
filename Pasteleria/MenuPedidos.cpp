@@ -42,7 +42,7 @@ void MenuPedidos::run(){
             DetallePedido obj2;
             obj2.Cargar();
             int cantReg2 = _archivoDetalle.contarRegistro();
-            obj2.setIDPedido(cantReg2+1);
+            obj2.setIDPedido(obj.getIDPedido());
             if(_archivoDetalle.buscarRegistro(obj2.getIDPedido()) >= 0){
                 cout<<"Ya existe un detalle con ese ID"<<endl;
                 break;
