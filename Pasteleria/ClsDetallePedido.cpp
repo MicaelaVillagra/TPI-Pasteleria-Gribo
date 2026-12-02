@@ -6,9 +6,9 @@ using namespace std;
 void DetallePedido::setIDPedido(int id){
     IDPedido=id;
 }
-void DetallePedido::setIDDetalle(int id){
+/*void DetallePedido::setIDDetalle(int id){
     _idDetalle=id;
-}
+}*/
 void DetallePedido::setIDProducto(int id){
     _idProducto=id;
 }
@@ -24,9 +24,9 @@ void DetallePedido::setEstado (bool estado){
 int DetallePedido::getIDPedido (){
     return IDPedido;
 }
-int DetallePedido::getIDDetalle (){
+/*int DetallePedido::getIDDetalle (){
     return _idDetalle;
-}
+}*/
 int DetallePedido::getIDProducto (){
     return _idProducto;
 }
@@ -42,12 +42,12 @@ bool DetallePedido::getEstado(){
 void DetallePedido::Cargar(){
     int aux;
     float auxF;
-    cout<<"INGRESE LA ID DEL PEDIDO"<<endl;
+ /*   cout<<"INGRESE LA ID DEL PEDIDO"<<endl;
     cin>>aux;
     setIDPedido(aux);
     cout<<"INGRESE LA ID DEL DETALLE"<<endl;
     cin>>aux;
-    setIDDetalle(aux);
+    setIDDetalle(aux);*/
     cout<<"INGRESE LA ID DEL PRODUCTO"<<endl;
     cin>>aux;
     setIDProducto(aux);
@@ -61,7 +61,7 @@ void DetallePedido::Cargar(){
 }
 void DetallePedido::Mostrar(){
     cout<<"ID DEL PEDIDO: "<<getIDPedido()<<endl;
-    cout<<"ID DEL DETALLE: "<<getIDDetalle()<<endl;
+/*    cout<<"ID DEL DETALLE: "<<getIDDetalle()<<endl;*/
     cout<<"ID DEL PRODUCTO: "<<getIDProducto()<<endl;
     cout<<"CANTIDAD VENDIDA EN ESTE PEDIDO: "<<getCantidad()<<endl;
     cout<<"PRECIO DEL PEDIDO: "<<getPrecio()<<endl;
