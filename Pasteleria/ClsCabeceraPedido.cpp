@@ -7,9 +7,9 @@ using namespace std;
     void CabeceraPedido::setIDPedido(int id){
         _IDPedido=id;
     }
-    void CabeceraPedido::setIDCabecera(int id){
+  /*  void CabeceraPedido::setIDCabecera(int id){
         _idCabecera=id;
-    }
+    }*/
     void CabeceraPedido::setIDEmpleado (int id){
         _idEmpleado=id;
     }
@@ -35,9 +35,9 @@ using namespace std;
     int CabeceraPedido::getIDPedido(){
         return _IDPedido;
     }
-    int CabeceraPedido::getIDCabecera (){
+/*    int CabeceraPedido::getIDCabecera (){
         return _idCabecera;
-    }
+    } */
     int CabeceraPedido::getIDEmpleado (){
         return _idEmpleado;
     }
@@ -61,12 +61,12 @@ using namespace std;
         Fecha auxF;
         int aux;
         char auxC[20];
-        cout<<"INGRESE ID DEL PEDIDO"<<endl;
+/*        cout<<"INGRESE ID DEL PEDIDO"<<endl;
         cin>>aux;
         setIDPedido(aux);
         cout<<"INGRESE ID DE LA CABECERA"<<endl;
         cin>>aux;
-        setIDCabecera(aux);
+        setIDCabecera(aux);*/
         cout<<"INGRESE ID DEL EMPLEADO RESPONSABLE DEL PEDIDO"<<endl;
         cin>>aux;
         setIDEmpleado(aux);
@@ -90,7 +90,7 @@ using namespace std;
     }
     void CabeceraPedido::Mostrar(){
         cout<<"ID DEL PEDIDO: "<<getIDPedido()<<endl;
-        cout<<"ID DE CABECERA: "<<getIDCabecera()<<endl;
+       // cout<<"ID DE CABECERA: "<<getIDCabecera()<<endl;
         cout<<"ID DEL EMPLEADO: "<<getIDEmpleado()<<endl;
         cout<<"ID DEL CLIENTE: "<<getIDCliente()<<endl;
         cout<<"FECHA DEL PEDIDO: ";
