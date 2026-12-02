@@ -53,7 +53,7 @@ static void agregarCabecera(int idCab, int idPedido, int idEmp, int idCli,
                             int d, int m, int a, const char *pago, int estadoPedido){
     ArchivoCabeceraPedidos arc;
     CabeceraPedido cab;
-    cab.setIDCabecera(idCab);
+//    cab.setIDCabecera(idCab);
     cab.setIDPedido(idPedido);
     cab.setIDEmpleado(idEmp);
     cab.setIDCliente(idCli);
@@ -68,7 +68,7 @@ static void agregarCabecera(int idCab, int idPedido, int idEmp, int idCli,
 static void agregarDetalle(int idDet, int idPedido, int idProd, int cant, float precioUnit){
     ArchivoDetallePedidos arc;
     DetallePedido det;
-    det.setIDDetalle(idDet);
+//    det.setIDDetalle(idDet);
     det.setIDPedido(idPedido);
     det.setIDProducto(idProd);
     det.setCantidad(cant);
