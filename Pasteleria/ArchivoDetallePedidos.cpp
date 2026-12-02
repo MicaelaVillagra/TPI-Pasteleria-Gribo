@@ -13,7 +13,7 @@ DetallePedido ArchivoDetallePedidos::leerRegistro(int pos){
     DetallePedido obj;
     if (p==nullptr){
         cout<<"NO SE PUEDE."<<endl;
-        obj.setIDDetalle(-1);
+        obj.setIDPedido(-1);
         return obj;
     }
     fseek(p,pos * sizeof obj, 0);
@@ -46,7 +46,7 @@ int ArchivoDetallePedidos::buscarRegistro(int id){
     int cantReg = contarRegistro();
     for(int i=0; i<cantReg; i++){
         DetallePedido obj = leerRegistro(i);
-        if(obj.getIDDetalle() == id) return i;
+        if(obj.getIDPedido() == id) return i;
     }
     return -1;
 }
