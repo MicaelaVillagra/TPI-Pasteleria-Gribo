@@ -5,14 +5,14 @@
 class DetallePedido{
 private:
     int IDPedido;
-    int _idDetalle;
+    //int _idDetalle;
     int _idProducto;
     int _cantidad;
     float _precio;
     bool _estado;
 public:
     void setIDPedido (int id);
-    void setIDDetalle(int id);
+ /*   void setIDDetalle(int id);*/
     void setIDProducto(int id);
     void setCantidad(int cantidad);
     void setPrecio(float precio);
