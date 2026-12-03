@@ -23,40 +23,43 @@ void MenuReabastecimiento::run()
 
         switch(opcion)
         {
-        case 1:
+       case 1:
         {
             Reabastecimiento obj;
             obj.Cargar();
 
-            if(obj.getIDReabastecimiento() == 0 || obj.getCantidad() == 0)
+            int nuevoID = _archivo.contarRegistro() + 1;
+            obj.setIDReabastecimiento(nuevoID);
+
+            if (obj.getCantidad() == 0)
             {
-                cout <<"El ID y la cantidad deben ser mayores a 0 (cero). " << endl;
+                cout << "La cantidad debe ser mayor a 0 (cero)." << endl;
                 break;
             }
 
             int posProd = _archivoProductos.buscarRegistro(obj.getIDProducto());
-            if(_archivo.buscarRegistro(obj.getIDReabastecimiento()) >= 0)
+            if (posProd < 0)
             {
-                cout << "Ya existe un reabastecimiento con ese ID." <<endl;
+                cout << "No existe un producto con ese ID." << endl;
                 break;
             }
 
             Productos prod = _archivoProductos.leerRegistro(posProd);
-            if(prod.getEstado() == false)
+            if (prod.getEstado() == false)
             {
-                cout<< "Ese producto esta dado de baja" << endl;
+                cout << "Ese producto esta dado de baja." << endl;
                 break;
             }
 
-            if(_archivo.grabarRegistro(obj))
+            if (_archivo.grabarRegistro(obj))
             {
                 prod.setStock(prod.getStock() + obj.getCantidad());
                 _archivoProductos.modificarRegistro(prod, posProd);
-                cout<< "Reabastecimiento registrado. Nuevo stock : " << prod.getStock() << endl;
+                cout << "Reabastecimiento N " << nuevoID << " registrado. Nuevo stock: " << prod.getStock() << endl;
             }
             else
             {
-                cout << "No se pudo guardar el reabastecimiento" <<endl;
+                cout << "No se pudo guardar el reabastecimiento." << endl;
             }
             break;
         }

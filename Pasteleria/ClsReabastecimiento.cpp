@@ -78,11 +78,7 @@ Fecha Reabastecimiento::getFechaIngreso()
 
 void Reabastecimiento::Cargar()
 {
-    int id, idProd, cant;
-
-    cout<<"Ingrese el ID de reabastecimiento : "<<endl;
-    cin>>id;
-    setIDReabastecimiento(id);
+    int idProd, cant;
 
     cout<<"Ingrese el ID de Producto : " << endl;
     cin>>idProd;
