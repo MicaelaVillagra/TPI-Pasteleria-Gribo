@@ -86,13 +86,9 @@ bool Productos::getEstado()
 
 void Productos::Cargar()
 {
-    int id, s;
+    int s;
     char n[25];
     float p;
-
-    cout<<"Ingrese el ID del Producto : "<<endl;
-    cin>>id;
-    setIdProducto(id);
 
     cout<<"Ingrese nombre : " <<endl;
     cin.ignore();

@@ -27,17 +27,21 @@ void MenuProductos::run()
             Productos obj;
             obj.Cargar();
 
-            if(_archivo.buscarRegistro(obj.getIdProducto()) >= 0)
+            int nuevoID = _archivo.contarRegistro() + 1;
+            obj.setIdProducto(nuevoID);
+
+            if(obj.getPrecio() == 0)
             {
-                cout << "Ya existe un producto con ese ID." <<endl;
+                cout<<"El precio debe ser mayor a 0 (cero)." << endl;
+                break;
             }
-            else if (_archivo.grabarRegistro(obj))
+            if(_archivo.grabarRegistro(obj))
             {
-                cout << "Producto guardado." <<endl;
+                cout<< "Producto N " << nuevoID << " guardado." <<endl;
             }
             else
             {
-                cout << "No se pudo guardar el producto." << endl;
+                cout<< "No se pudo guardar el producto." << endl;
             }
             break;
         }
