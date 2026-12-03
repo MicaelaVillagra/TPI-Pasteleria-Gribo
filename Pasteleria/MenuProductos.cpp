@@ -4,11 +4,12 @@
 using namespace std;
 
 MenuProductos::MenuProductos()
-    : Menu(3)
+    : Menu(4)
 {
     setItem(1, "Cargar producto");
     setItem(2, "Listar productos");
     setItem(3, "Dar de baja un producto");
+    setItem(4, "Modificar un producto");
 }
 
 void MenuProductos::run()
@@ -53,6 +54,74 @@ void MenuProductos::run()
         case 3:
         {
             _archivo.bajaRegistro();
+            break;
+        }
+        case 4:
+        {
+            int id;
+            cout<< "Ingrese el ID del producto a modificar: ";
+            cin>> id;
+
+            int pos = _archivo.buscarRegistro(id);
+            if(pos < 0)
+            {
+                cout << "No existe un producto con ese ID."<< endl;
+                break;
+            }
+
+            Productos obj = _archivo.leerRegistro(pos);
+            if (obj.getEstado() == false)
+            {
+                cout << "Ese producto esta dado de baja." << endl;
+                break;
+            }
+
+            cout << "Datos actuales:" <<endl;
+            obj.Mostrar();
+
+            int campo;
+            cout<<"¿Que desea modificar? (1-Nombre 2-Precio):";
+            cin>>campo;
+
+            if(campo == 1)
+            {
+                char nombre[25];
+                cout<<"Nuevo nombre (max 24 caracteres): ";
+                cin.ignore();
+                cin.getline(nombre,25);
+                if (cin.fail())
+                {
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    cout << "El nombre era muy largo: se guardaron los primeros 24 caracteres." << endl;
+                }
+                obj.setNombre(nombre);
+            }
+            else if(campo == 2)
+            {
+                float precio;
+                cout<<"Nuevo precio: ";
+                cin>> precio;
+                if(precio <=0)
+                {
+                    cout<<"El precio debe ser mayor a 0 (cero)."<<endl;
+                    break;
+                }
+                obj.setPrecio(precio);
+            }
+            else
+            {
+                cout<<"Opcion incorrecta."<<endl;
+                break;
+            }
+            if(_archivo.modificarRegistro(obj, pos))
+            {
+                cout<<"Producto modificado." <<endl;
+            }
+            else
+            {
+                cout<<"No se pudo modificar el producto." <<endl;
+            }
             break;
         }
         }
