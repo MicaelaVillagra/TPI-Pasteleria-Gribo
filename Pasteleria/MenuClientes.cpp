@@ -4,11 +4,12 @@
 using namespace std;
 
 MenuClientes::MenuClientes()
-  : Menu(3)
+  : Menu(4)
   {
       setItem(1, "Cargar clientes");
       setItem(2, "Listar Clientes");
       setItem(3, "Dar de baja un cliente");
+      setItem(4, "Modificar un cliente");
   }
 
 void MenuClientes::run()
@@ -27,19 +28,18 @@ void MenuClientes::run()
                 Clientes obj;
                 obj.Cargar();
 
-                if(_archivo.buscarRegistro(obj.getID()) >= 0)// aca no se como poner)
+                int nuevoID = _archivo.contarRegistro()+1;
+                obj.setID(nuevoID);
+
+                if(_archivo.grabarRegistro(obj))
                 {
-                    cout <<"Ya existe un cliente con ese ID" << endl;
+                cout<<"Cliente N "<<nuevoID<<"guardado."<<endl;
                 }
-                    else if(_archivo.grabarRegistro(obj))
-                    {
-                        cout << "Cliente guardado." <<endl;
-                    }
-                    else
-                    {
-                        cout << "No se pudo guardae el cliente." << endl;
-                    }
-                    break;
+                else
+                {
+                cout<<"No se pudo guardar el cliente."<<endl;
+                }
+                break;
             }
         case 2:
             {
@@ -51,6 +51,69 @@ void MenuClientes::run()
                 _archivo.bajaRegistro();
                 break;
             }
+        case 4:
+            {
+            int id;
+            cout<<"Ingrese el ID del cliente a modificar: ";
+            cin>>id;
+
+            int pos= _archivo.buscarRegistro(id);
+            if(pos < 0)
+            {
+                cout<<"No existe un cliente con ese ID."<<endl;
+                break;
+            }
+
+            Clientes obj= _archivo.leerRegistro(pos);
+            if(obj.getEstado() == false)
+            {
+                cout<<"Ese cliente esta dado de baja."<< endl;
+                break;
+            }
+
+            cout<<"Datos actuales:"<<endl;
+            obj.Mostrar();
+
+            int campo;
+            cout<<"Que desea modificar? (1-Domicilio 2-Telefono): ";
+            cin>>campo;
+
+            if(campo == 1)
+            {
+                char nuevoDomicilio[25];
+                cout<<"Nuevo domicilio: ";
+                cin.ignore();
+                cin.getline(nuevoDomicilio, 25);
+                obj.setDomicilio(nuevoDomicilio);
+            }
+            else if(campo == 2)
+            {
+                int nuevoTelefono;
+                cout<< "Nuevo telefono: ";
+                cin>>nuevoTelefono;
+                if(nuevoTelefono <= 0)
+                {
+                    cout<<"El telefono debe ser mayor a 0 (cero)."<<endl;
+                    break;
+                }
+                obj.setTelefono(nuevoTelefono);
+            }
+            else
+            {
+                cout<<"Opcion incorrecta."<<endl;
+                break;
+            }
+
+            if(_archivo.modificarRegistro(obj, pos))
+            {
+                cout<<"Cliente modificado."<<endl;
+            }
+            else
+            {
+                cout<<"No se pudo modificar el cliente."<<endl;
+            }
+            break;
+        }
         }
         if (opcion != 0)
         {
