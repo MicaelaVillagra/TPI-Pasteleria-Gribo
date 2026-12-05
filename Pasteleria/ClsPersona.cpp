@@ -53,13 +53,6 @@ bool Persona::getEstado(){
 }
 
 void Persona::Cargar(){
-    cout<<"ID: ";
-    cin>>_ID;
-    while(_ID <= 0){
-        cout<<"El ID debe ser mayor a 0: ";
-        cin>>_ID;
-    }
-
     cin.ignore();
     cout<<"Nombre y apellido: ";
     cin.getline(_nombreApellido, 25);
