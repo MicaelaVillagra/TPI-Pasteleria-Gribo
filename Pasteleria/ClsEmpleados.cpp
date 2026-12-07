@@ -6,7 +6,10 @@ using namespace std;
 
 void Empleados:: setOficio(const char *o){
 
-    strcpy(oficio,o);
+    if (strlen(o) > 0 && strlen(o) < 25)
+    {
+        strcpy(oficio, o);
+    }
 }
 
 const char *Empleados:: getOficio(){

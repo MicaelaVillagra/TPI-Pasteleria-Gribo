@@ -1,16 +1,17 @@
 #include <iostream>
+#include <cstring>
 #include "MenuClientes.h"
 
 using namespace std;
 
 MenuClientes::MenuClientes()
-  : Menu(4)
-  {
-      setItem(1, "Cargar clientes");
-      setItem(2, "Listar Clientes");
-      setItem(3, "Dar de baja un cliente");
-      setItem(4, "Modificar un cliente");
-  }
+    : Menu(4)
+{
+    setItem(1, "Cargar clientes");
+    setItem(2, "Listar Clientes");
+    setItem(3, "Dar de baja un cliente");
+    setItem(4, "Modificar un cliente");
+}
 
 void MenuClientes::run()
 {
@@ -24,35 +25,35 @@ void MenuClientes::run()
         switch(opcion)
         {
         case 1:
+        {
+            Clientes obj;
+            obj.Cargar();
+
+            int nuevoID = _archivo.contarRegistro()+1;
+            obj.setID(nuevoID);
+
+            if(_archivo.grabarRegistro(obj))
             {
-                Clientes obj;
-                obj.Cargar();
-
-                int nuevoID = _archivo.contarRegistro()+1;
-                obj.setID(nuevoID);
-
-                if(_archivo.grabarRegistro(obj))
-                {
-                cout<<"Cliente N "<<nuevoID<<"guardado."<<endl;
-                }
-                else
-                {
+                cout<<"Cliente N " << nuevoID <<" guardado."<<endl;
+            }
+            else
+            {
                 cout<<"No se pudo guardar el cliente."<<endl;
-                }
-                break;
             }
+            break;
+        }
         case 2:
-            {
-                _archivo.listarReg();
-                break;
-            }
+        {
+            _archivo.listarReg();
+            break;
+        }
         case 3:
-            {
-                _archivo.bajaRegistro();
-                break;
-            }
+        {
+            _archivo.bajaRegistro();
+            break;
+        }
         case 4:
-            {
+        {
             int id;
             cout<<"Ingrese el ID del cliente a modificar: ";
             cin>>id;
@@ -81,9 +82,20 @@ void MenuClientes::run()
             if(campo == 1)
             {
                 char nuevoDomicilio[25];
-                cout<<"Nuevo domicilio: ";
+                cout<<"Nuevo domicilio (max 24 caracteres): ";
                 cin.ignore();
                 cin.getline(nuevoDomicilio, 25);
+                while(cin.fail() || strlen(nuevoDomicilio) == 0)
+                {
+                    if(cin.fail())
+                    {
+                        cin.clear();
+                        cin.ignore(1000, '\n');
+                    }
+
+                    cout << "Demasiado largo. Ingrese un domicilio de hasta 24 caracteres: ";
+                    cin.getline(nuevoDomicilio, 25);
+                }
                 obj.setDomicilio(nuevoDomicilio);
             }
             else if(campo == 2)

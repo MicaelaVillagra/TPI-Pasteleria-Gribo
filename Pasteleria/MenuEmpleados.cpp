@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstring>
 #include "MenuEmpleados.h"
 
 using namespace std;
@@ -83,9 +84,19 @@ void MenuEmpleados::run()
             if(campo == 1)
             {
                 char nuevoDomicilio[25];
-                cout<<"Nuevo domicilio: ";
+                cout<<"Nuevo domicilio (max 24 caracteres): ";
                 cin.ignore();
                 cin.getline(nuevoDomicilio, 25);
+                while(cin.fail() || strlen(nuevoDomicilio) == 0)
+                {
+                    if(cin.fail())
+                    {
+                        cin.clear();
+                        cin.ignore(1000, '\n');
+                    }
+                    cout << "Domicilio invalido. Ingrese hasta 24 caracteres: ";
+                    cin.getline(nuevoDomicilio, 25);
+                }
                 obj.setDomicilio(nuevoDomicilio);
             }
             else if(campo == 2)
@@ -107,6 +118,16 @@ void MenuEmpleados::run()
                 cout<<"Nuevo oficio: ";
                 cin.ignore();
                 cin.getline(nuevoOficio, 25);
+                while(cin.fail() || strlen(nuevoOficio) == 0)
+                {
+                    if(cin.fail())
+                    {
+                        cin.clear();
+                        cin.ignore(1000, '\n');
+                    }
+                    cout << "Oficio invalido. Ingrese hasta 24 caracteres: ";
+                    cin.getline(nuevoOficio, 25);
+                }
                 obj.setOficio(nuevoOficio);
             }
             else
