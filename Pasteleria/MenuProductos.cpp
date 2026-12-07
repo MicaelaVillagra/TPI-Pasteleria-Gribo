@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstring>
 #include "MenuProductos.h"
 
 using namespace std;
@@ -88,12 +89,16 @@ void MenuProductos::run()
                 char nombre[25];
                 cout<<"Nuevo nombre (max 24 caracteres): ";
                 cin.ignore();
-                cin.getline(nombre,25);
-                if (cin.fail())
+                cin.getline(nombre, 25);
+                while (cin.fail() || strlen(nombre) == 0)
                 {
-                    cin.clear();
-                    cin.ignore(1000, '\n');
-                    cout << "El nombre era muy largo: se guardaron los primeros 24 caracteres." << endl;
+                    if (cin.fail())
+                    {
+                        cin.clear();
+                        cin.ignore(1000, '\n');
+                    }
+                    cout << "Nombre invalido. Ingrese hasta 24 caracteres: ";
+                    cin.getline(nombre, 25);
                 }
                 obj.setNombre(nombre);
             }

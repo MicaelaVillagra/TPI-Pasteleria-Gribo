@@ -90,9 +90,19 @@ void Productos::Cargar()
     char n[25];
     float p;
 
-    cout<<"Ingrese nombre : " <<endl;
+    cout<<"Ingrese nombre (max 24 caracteres): ";
     cin.ignore();
     cin.getline(n,25);
+    while(cin.fail() || strlen(n) == 0)
+    {
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+        cout<< "Nombre invalido. Ingrese hasta 24 caracteres: ";
+        cin.getline(n,25);
+    }
     setNombre(n);
 
     cout<<"Precio : "<<endl;
