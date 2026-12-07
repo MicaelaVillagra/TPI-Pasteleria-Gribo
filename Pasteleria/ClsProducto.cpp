@@ -7,7 +7,7 @@ using namespace std;
 Productos::Productos()
 {
     _idProducto = 0 ;
-     strcpy(_nombre, "");
+    strcpy(_nombre, "");
     _precio= 0;
     _stock = 0;
     _estado = true;
@@ -105,12 +105,32 @@ void Productos::Cargar()
     }
     setNombre(n);
 
-    cout<<"Precio : "<<endl;
+    cout<<"Precio: ";
     cin>>p;
+    while(cin.fail() || p <= 0)
+    {
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+        cout<<"Precio invalido. Ingrese un numero mayor a 0: ";
+        cin>>p;
+    }
     setPrecio(p);
 
-    cout<<"Cantidad disponible :"<<endl;
+    cout<<"Stock inicial: ";
     cin>>s;
+    while(cin.fail() || s < 0)
+    {
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+        cout<<"Stock invalido. Ingrese un numero entero, 0 o mayor: ";
+        cin>>s;
+    }
     setStock(s);
 
     setEstado(true);

@@ -32,11 +32,6 @@ void MenuProductos::run()
             int nuevoID = _archivo.contarRegistro() + 1;
             obj.setIdProducto(nuevoID);
 
-            if(obj.getPrecio() == 0)
-            {
-                cout<<"El precio debe ser mayor a 0 (cero)." << endl;
-                break;
-            }
             if(_archivo.grabarRegistro(obj))
             {
                 cout<< "Producto N " << nuevoID << " guardado." <<endl;
