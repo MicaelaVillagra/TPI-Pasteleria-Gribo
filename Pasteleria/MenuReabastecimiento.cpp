@@ -70,11 +70,53 @@ void MenuReabastecimiento::run()
             break;
         }
 
-        case 3:
-        {
-            _archivo.bajaRegistro();
-            break;
-        }
+            case 3:
+            {
+                int id;
+                cout << "Ingrese el ID del reabastecimiento a dar de baja: ";
+                cin >> id;
+
+                int pos = _archivo.buscarRegistro(id);
+                if (pos < 0)
+                {
+                    cout << "No existe un reabastecimiento con ese ID." << endl;
+                    break;
+                }
+
+                Reabastecimiento obj = _archivo.leerRegistro(pos);
+                if (obj.getEstado() == false)
+                {
+                    cout << "Ese reabastecimiento ya esta dado de baja." << endl;
+                    break;
+                }
+
+                int posProd = _archivoProductos.buscarRegistro(obj.getIDProducto());
+                if (posProd < 0)
+                {
+                    cout << "No existe el producto de este reabastecimiento." << endl;
+                    break;
+                }
+
+                Productos prod = _archivoProductos.leerRegistro(posProd);
+                if (prod.getStock() - obj.getCantidad() < 0)
+                {
+                    cout << "No se puede dar de baja: el stock quedaria negativo. Stock actual: " << prod.getStock() << endl;
+                    break;
+                }
+
+                obj.setEstado(false);
+                if (_archivo.modificarRegistro(obj, pos))
+                {
+                    prod.setStock(prod.getStock() - obj.getCantidad());
+                    _archivoProductos.modificarRegistro(prod, posProd);
+                    cout << "Reabastecimiento dado de baja. Nuevo stock: " << prod.getStock() << endl;
+                }
+                else
+                {
+                    cout << "No se pudo dar de baja el reabastecimiento." << endl;
+                }
+                break;
+            }
         case 4:
         {
             int id;
@@ -138,24 +180,24 @@ void MenuReabastecimiento::run()
                     cout << "No se pudo modificar el reabastecimiento." << endl;
                 }
             }
-                else if (campo == 2)
-                {
-                    Fecha nuevaFecha;
-                    cout << "Nueva fechs : " <<endl;
-                    nuevaFecha.Cargar();
-                    obj.setFechaIngreso(nuevaFecha);
+            else if (campo == 2)
+            {
+                Fecha nuevaFecha;
+                cout << "Nueva fechs : " <<endl;
+                nuevaFecha.Cargar();
+                obj.setFechaIngreso(nuevaFecha);
 
-                    if(_archivo.modificarRegistro(obj, pos))
-                    {
-                        cout<<"Reabastecimiento modificado."<<endl;
-                    }
-                }
-                else
+                if(_archivo.modificarRegistro(obj, pos))
                 {
-                    cout<<"Opcion Incorrecta." <<endl;
+                    cout<<"Reabastecimiento modificado."<<endl;
                 }
-                break;
             }
+            else
+            {
+                cout<<"Opcion Incorrecta." <<endl;
+            }
+            break;
+        }
         }
 
         if (opcion != 0)
