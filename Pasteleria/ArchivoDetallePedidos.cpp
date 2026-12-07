@@ -46,7 +46,7 @@ int ArchivoDetallePedidos::buscarRegistro(int id){
     int cantReg = contarRegistro();
     for(int i=0; i<cantReg; i++){
         DetallePedido obj = leerRegistro(i);
-        if(obj.getIDPedido() == id) return i;
+        if(obj.getIDDetalle() == id) return i;
     }
     return -1;
 }
