@@ -4,7 +4,8 @@
 #include "ClsEmpleado.h"
 using namespace std;
 
-void Empleados:: setOficio(const char *o){
+void Empleados:: setOficio(const char *o)
+{
 
     if (strlen(o) > 0 && strlen(o) < 25)
     {
@@ -12,22 +13,35 @@ void Empleados:: setOficio(const char *o){
     }
 }
 
-const char *Empleados:: getOficio(){
+const char *Empleados:: getOficio()
+{
 
     return oficio;
 }
 
-void Empleados:: Cargar(){
+void Empleados:: Cargar()
+{
 
     Persona::Cargar();
     cin.ignore();
-    cout << "Oficio: ";
+    cout << "Oficio (max 24 caracteres): ";
     cin.getline(oficio, 25);
+    while (cin.fail() || strlen(oficio) == 0)
+    {
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+        cout << "Oficio invalido. Ingrese nuevamente, hasta a 24 caracteres: ";
+        cin.getline(oficio, 25);
+    }
 }
 
-void Empleados:: Mostrar(){
+    void Empleados:: Mostrar()
+    {
 
-    Persona::Mostrar();
-    cout << "Oficio: " << oficio << endl;
-}
+        Persona::Mostrar();
+        cout << "Oficio: " << oficio << endl;
+    }
 
