@@ -97,14 +97,18 @@ void Persona::Cargar()
 
     cout<<"Telefono: ";
     cin>>_telefono;
-    while(_telefono <= 0)
+    while(cin.fail() || _telefono <= 0)
     {
-        cout<<"El telefono debe ser mayor a 0: ";
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+        cout<<"Telefono invalido. Ingrese solo numeros, mayor a 0: ";
         cin>>_telefono;
+        _estado = true;
     }
-    _estado = true;
 }
-
 void Persona::Mostrar()
 {
     cout<<"ID: "<< _ID <<endl;
