@@ -38,10 +38,10 @@ void Empleados:: Cargar()
     }
 }
 
-    void Empleados:: Mostrar()
-    {
+void Empleados:: Mostrar()
+{
 
-        Persona::Mostrar();
-        cout << "Oficio: " << oficio << endl;
-    }
+    Persona::Mostrar();
+    cout << "Oficio: " << oficio << endl;
+}
 

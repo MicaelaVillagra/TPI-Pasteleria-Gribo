@@ -95,20 +95,20 @@ void Persona::Cargar()
         cin.getline(_domicilio, 25);
     }
 
-        cout<<"Telefono: ";
-        cin>>_telefono;
-        while(_telefono <= 0)
-        {
-            cout<<"El telefono debe ser mayor a 0: ";
-            cin>>_telefono;
-        }
-        _estado = true;
-    }
-
-    void Persona::Mostrar()
+    cout<<"Telefono: ";
+    cin>>_telefono;
+    while(_telefono <= 0)
     {
-        cout<<"ID: "<< _ID <<endl;
-        cout<<"Nombre y apellido: "<< _nombreApellido <<endl;
-        cout<<"Domicilio: "<< _domicilio <<endl;
-        cout<<"Telefono: "<< _telefono <<endl;
+        cout<<"El telefono debe ser mayor a 0: ";
+        cin>>_telefono;
     }
+    _estado = true;
+}
+
+void Persona::Mostrar()
+{
+    cout<<"ID: "<< _ID <<endl;
+    cout<<"Nombre y apellido: "<< _nombreApellido <<endl;
+    cout<<"Domicilio: "<< _domicilio <<endl;
+    cout<<"Telefono: "<< _telefono <<endl;
+}
