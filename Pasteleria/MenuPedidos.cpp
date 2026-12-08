@@ -29,12 +29,7 @@ void MenuPedidos::run(){
             if(_archivoCabecera.buscarRegistro(obj.getIDPedido()) >= 0){
                 cout << "Ya existe un pedido con ese ID." << endl;
             }
-            else if(_archivoCabecera.grabarRegistro(obj)){
-                cout << "Cabecera guardada." << endl;
-            }
-            else{
-                cout << "No se pudo guardar la cabecera." << endl;
-            }
+            
 
 ///         ***************
 
@@ -91,6 +86,13 @@ void MenuPedidos::run(){
                 if(_archivoDetalle.grabarRegistro(obj2)){
                     prod.setStock(prod.getStock() - obj2.getCantidad());
                     _archivoProductos.modificarRegistro(prod, posProd);
+                     if(_archivoCabecera.grabarRegistro(obj)){
+                        cout << "Cabecera guardada." << endl;
+                     }
+                       else{
+                          cout << "No se pudo guardar la cabecera." << endl;
+                           break;
+                    }
                     cout<<"Detalle guardado. Nuevo stock: "<< prod.getStock()<<endl;
                 }
                 else{
