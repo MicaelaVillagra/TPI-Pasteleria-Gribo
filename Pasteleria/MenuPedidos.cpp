@@ -112,8 +112,24 @@ void MenuPedidos::run(){
         }
         case 3:
         {
-            _archivoCabecera.bajaRegistro();
-            _archivoDetalle.bajaRegistro();
+            int id, posCab;
+            CabeceraPedido obj1;
+            DetallePedido obj2;
+            cout<<"INGRESE EL NUMERO DEL PEDIDO QUE QUIERE DAR DE BAJA: "<<endl;
+            cin>>id;
+            posCab=_archivoCabecera.buscarRegistro(id);
+            obj1=_archivoCabecera.leerRegistro(posCab);
+            obj1.setEstado(false);
+
+///*********************************************************
+
+            int cantReg = _archivoDetalle.contarRegistro();
+            for (int i=0;i<cantReg;i++){
+                obj2 = _archivoDetalle.leerRegistro(i);
+                if (obj2.getIDPedido()==id){
+                    obj2.setEstado(false);
+                }
+            }
             break;
         }
         }
