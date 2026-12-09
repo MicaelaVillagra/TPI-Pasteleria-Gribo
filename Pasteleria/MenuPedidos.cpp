@@ -33,7 +33,26 @@ void MenuPedidos::run(){
 
 
 ///         ***************
-
+            int posEmp = _archivoEmpleados.buscarRegistro(obj.getIDEmpleado());
+            if(posEmp < 0){
+                cout<<"No existe un empleado con ese ID."<<endl;
+                break;
+            }
+            Empleados emp = _archivoEmpleados.leerRegistro(posEmp);
+            if(emp.getEstado() == false){
+                cout<<"Ese empleado esta dado de baja."<<endl;
+                break;
+            }
+            int posCli = _archivoClientes.buscarRegistro(obj.getIDCliente());
+            if(posCli < 0){
+                cout<<"No existe un cliente con ese ID."<<endl;
+                break;
+            }
+            Clientes cli = _archivoClientes.leerRegistro(posCli);
+            if(cli.getEstado() == false){
+                cout<<"Ese cliente esta dado de baja."<<endl;
+                break;
+            }
             cout<<"INCLUYA UN DETALLE A ESTA CABECERA "<<endl;
             DetallePedido obj2, obj3;
             CabeceraPedido cab;
@@ -50,6 +69,7 @@ void MenuPedidos::run(){
             bool existePedido;
             int cantCabeceras, contIDDetalle=0;
             int posProd, repetir=0;
+            int cantGuardados=0;
             while (repetir!=2){
                 contIDDetalle++;
                 obj2.setIDDetalle(contIDDetalle);
@@ -77,14 +97,19 @@ void MenuPedidos::run(){
                     prod.setStock(prod.getStock() - obj2.getCantidad());
                     _archivoProductos.modificarRegistro(prod, posProd);
                     cout<<"Detalle guardado. Nuevo stock: "<< prod.getStock()<<endl;
+                        cantGuardados++;
                 }
                 else{
                     cout<<"No se pudo guardar el detalle"<< endl;
                     break;
                 }
-                cout<<"QUIERE INGRESAR UN PEDIDO MAS?"<<endl<<"1 = SI"<<endl<<"2 = NO"<<endl;
+                cout<<"QUIERE INGRESAR UN PRODUCTO MAS?"<<endl<<"1 = SI"<<endl<<"2 = NO"<<endl;
                 cin>>repetir;
             }
+                if(cantGuardados==0){
+                cout <<"El pedido no tiene productos. No se guardo."<<endl;
+                break;
+                }
             if(_archivoCabecera.grabarRegistro(obj)){
                 cout << "Cabecera guardada." << endl;
             } else{
@@ -138,6 +163,13 @@ void MenuPedidos::run(){
                     obj2.setEstado(false);
                     if (_archivoDetalle.modificarRegistro(obj2, i)){
                         cout<<"DETALLE DADO DE BAJA"<<endl;
+                        int posProd= _archivoProductos.buscarRegistro(obj2.getIDProducto());
+                        if (posProd >= 0){
+                            Productos prod = _archivoProductos.leerRegistro(posProd);
+                            prod.setStock(prod.getStock() + obj2.getCantidad());
+                            _archivoProductos.modificarRegistro(prod, posProd);
+                            cout<<"Stock devuelto al producto "<<obj2.getIDProducto()<<". Nuevo stock: "<<prod.getStock()<<endl;
+                        }
                     } else {
                         cout<<"NO SE PUDO DAR DE BAJA AL DETALLE."<<endl;
                         break;
@@ -150,36 +182,46 @@ void MenuPedidos::run(){
         case 4:
         {
             int id;
-            cout << "Ingrese el ID del pedido a modificar: ";
+            cout<<"Ingrese el ID del pedido a modificar: ";
             cin >> id;
 
             int posCab = _archivoCabecera.buscarRegistro(id);
             if (posCab < 0)
             {
-                cout << "No existe un pedido con ese ID." << endl;
+                cout<<"No existe un pedido con ese ID."<< endl;
                 break;
             }
 
             CabeceraPedido cab = _archivoCabecera.leerRegistro(posCab);
             if (cab.getEstado() == false)
             {
-                cout << "Ese pedido esta dado de baja." << endl;
+                cout<<"Ese pedido esta dado de baja."<<endl;
                 break;
             }
 
-            cout << "Datos actuales:" << endl;
+            cout<<"Datos actuales:"<< endl;
             cab.Mostrar();
 
             int campo;
-            cout << "Que desea modificar?" << endl;
-            cout << "1-Empleado 2-Cliente 3-Fecha 4-Metodo de pago 5-Estado del pedido 6-Cantidad de un producto: ";
-            cin >> campo;
+            cout<<"Que desea modificar?"<<endl;
+            cout<<"1-Empleado 2-Cliente 3-Fecha 4-Metodo de pago 5-Estado del pedido 6-Cantidad de un producto: ";
+            cin>>campo;
 
             if (campo == 1)
             {
                 int nuevoEmp;
-                cout << "Nuevo ID de empleado: ";
-                cin >> nuevoEmp;
+                cout<<"Nuevo ID de empleado: ";
+                cin>>nuevoEmp;
+                int posEmp= _archivoEmpleados.buscarRegistro(nuevoEmp);
+                if (posEmp < 0){
+                    cout<<"No existe un empleado con ese ID."<< endl;
+                    break;
+                }
+                Empleados emp = _archivoEmpleados.leerRegistro(posEmp);
+                if (emp.getEstado()==false){
+                    cout<<"Ese empleado esta dado de baja."<< endl;
+                    break;
+                }
                 cab.setIDEmpleado(nuevoEmp);
             }
             else if (campo == 2)
@@ -187,6 +229,18 @@ void MenuPedidos::run(){
                 int nuevoCli;
                 cout << "Nuevo ID de cliente: ";
                 cin >> nuevoCli;
+                int posCli = _archivoClientes.buscarRegistro(nuevoCli);
+                if (posCli < 0)
+                {
+                    cout << "No existe un cliente con ese ID." << endl;
+                    break;
+                }
+                Clientes cli = _archivoClientes.leerRegistro(posCli);
+                if (cli.getEstado() == false)
+                {
+                    cout << "Ese cliente esta dado de baja." << endl;
+                    break;
+                }
                 cab.setIDCliente(nuevoCli);
             }
             else if (campo == 3)

@@ -106,8 +106,8 @@ void Persona::Cargar()
         }
         cout<<"Telefono invalido. Ingrese solo numeros, mayor a 0: ";
         cin>>_telefono;
-        _estado = true;
     }
+        _estado = true;
 }
 void Persona::Mostrar()
 {

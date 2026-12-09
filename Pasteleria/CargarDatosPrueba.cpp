@@ -68,7 +68,7 @@ static void agregarCabecera(int idCab, int idPedido, int idEmp, int idCli,
 static void agregarDetalle(int idDet, int idPedido, int idProd, int cant, float precioUnit){
     ArchivoDetallePedidos arc;
     DetallePedido det;
-//    det.setIDDetalle(idDet);
+    det.setIDDetalle(idDet);
     det.setIDPedido(idPedido);
     det.setIDProducto(idProd);
     det.setCantidad(cant);

@@ -85,5 +85,9 @@ void ArchivoProductos::bajaRegistro(){
     }
     Productos obj = arc.leerRegistro(pos);
     obj.setEstado(false);
-    arc.modificarRegistro(obj, pos);
+    if(arc.modificarRegistro(obj, pos)){
+        cout<<"REGISTRO DADO DE BAJA."<<endl;
+    } else {
+        cout<<"NO SE PUDO DAR DE BAJA."<<endl;
+    }
 }
