@@ -9,8 +9,9 @@ MenuProductos::MenuProductos()
 {
     setItem(1, "Cargar producto");
     setItem(2, "Listar productos");
-    setItem(3, "Dar de baja un producto");
-    setItem(4, "Modificar un producto");
+    setItem(3, "Dar de Baja un producto");
+    setItem(4, "Dar de Alta un producto");
+    setItem(5, "Modificar un producto");
 }
 
 void MenuProductos::run()
@@ -52,7 +53,25 @@ void MenuProductos::run()
             _archivo.bajaRegistro();
             break;
         }
-        case 4:
+            case 4:
+        {
+            Productos obj;
+            int opc, pos;
+            cout<<"SELECCIONE LA ID DE PRODUCTO A DAR DE ALTA: "<<endl;
+            cin>>opc;
+            pos=_archivo.buscarRegistro(opc);
+            obj=_archivo.leerRegistro(pos);
+            if (obj.getEstado()==true){
+                cout<<"EL PRODUCTO YA ESTA ACTIVO"<<endl;
+                break;
+            }
+            obj.setEstado(true);
+            _archivo.modificarRegistro(obj, pos);
+            cout<<"EL PRODUCTO FUE DADO DE ALTA."<<endl;
+        }
+
+        break;
+        case 5:
         {
             int id;
             cout<< "Ingrese el ID del producto a modificar: ";
