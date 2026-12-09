@@ -34,7 +34,7 @@ void MenuPedidos::run(){
 
 ///         ***************
 
-            cout<<" INCLUYA UN DETALLE A ESTA CABECERA "<<endl;
+            cout<<"INCLUYA UN DETALLE A ESTA CABECERA "<<endl;
             DetallePedido obj2, obj3;
             CabeceraPedido cab;
             int cantReg2 = _archivoDetalle.contarRegistro();
@@ -87,20 +87,20 @@ void MenuPedidos::run(){
                 if(_archivoDetalle.grabarRegistro(obj2)){
                     prod.setStock(prod.getStock() - obj2.getCantidad());
                     _archivoProductos.modificarRegistro(prod, posProd);
-                     if(_archivoCabecera.grabarRegistro(obj)){
-                        cout << "Cabecera guardada." << endl;
-                     }
-                       else{
-                          cout << "No se pudo guardar la cabecera." << endl;
-                           break;
-                    }
                     cout<<"Detalle guardado. Nuevo stock: "<< prod.getStock()<<endl;
                 }
                 else{
                     cout<<"No se pudo guardar el detalle"<< endl;
+                    break;
                 }
                 cout<<"QUIERE INGRESAR UN PEDIDO MAS?"<<endl<<"1 = SI"<<endl<<"2 = NO"<<endl;
                 cin>>repetir;
+            }
+            if(_archivoCabecera.grabarRegistro(obj)){
+                cout << "Cabecera guardada." << endl;
+            } else{
+                cout << "No se pudo guardar la cabecera." << endl;
+                break;
             }
             break;
         }
@@ -491,15 +491,17 @@ void MenuPedidos::run(){
                                                     prod.setStock(prod.getStock() - auxObj.getCantidad());
                                                     _archivoProductos.modificarRegistro(prod, posProd);
                                                     cout<<"DETALLE MODIFICADO."<<endl;
-                                                if (_archivoCabecera.modificarRegistro(obj1, aux2)){
-                                                        cout<<"CABECERA Y DETALLE GUARDADOS."<<endl;
                                                 } else {
-                                                        cout<<"NO SE PUDO GUARDAR LA CABECERA."<<endl;
+                                                    cout<<"EL DETALLE NO PUDO SER MODIFICADO"<<endl;
+                                                    break;
+                                                }
                                             }
-                                            } else {
-                                            cout<<"EL DETALLE NO PUDO SER MODIFICADO"<<endl;
-                                            }
-                                            }
+                                        }
+                                        if (_archivoCabecera.modificarRegistro(obj1, aux2)){
+                                            cout<<"CABECERA Y DETALLE GUARDADOS."<<endl;
+                                        } else {
+                                            cout<<"NO SE PUDO GUARDAR LA CABECERA."<<endl;
+                                            break;
                                         }
                                     }
                                 }
@@ -535,15 +537,37 @@ void MenuPedidos::run(){
 
                                         aux5++;
                                     }
-
-                                }
+                                        if (_archivoCabecera.modificarRegistro(obj1, aux2)){
+                                            cout<<"CABECERA Y DETALLE GUARDADOS."<<endl;
+                                        } else {
+                                            cout<<"NO SE PUDO GUARDAR LA CABECERA."<<endl;
+                                            break;
+                                        }
+                                    } else {
+                                        for (int i=0;i<cantReg;i++){
+                                            auxObj=_archivoDetalle.leerRegistro(i);
+                                            if (auxObj.getIDDetalle()==aux3 && auxObj.getIDPedido()==aux2){
+                                                if (_archivoDetalle.modificarRegistro(obj2,i)){
+                                                    cout<<"DETALLE MODIFICADO."<<endl;
+                                                } else {
+                                                    cout<<"EL DETALLE NO PUDO SER MODIFICADO"<<endl;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                        if (_archivoCabecera.modificarRegistro(obj1, aux2)){
+                                            cout<<"CABECERA Y DETALLE GUARDADOS."<<endl;
+                                        } else {
+                                            cout<<"NO SE PUDO GUARDAR LA CABECERA."<<endl;
+                                            break;
+                                        }
+                                    }
                             }
                         }
                         }
                     }
-                 else if (auxDet==2){
-                    if(_archivoCabecera.modificarRegistro(obj1, aux2))
-                    {
+                    else if (auxDet==2){
+                    if(_archivoCabecera.modificarRegistro(obj1, aux2))                    {
                         cout<<"Cabecera modificada." <<endl;
                     }
                     else
