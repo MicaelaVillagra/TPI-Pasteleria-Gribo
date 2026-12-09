@@ -121,7 +121,17 @@ void MenuPedidos::run(){
             cout<<"INGRESE EL NUMERO DEL PEDIDO QUE QUIERE DAR DE BAJA: "<<endl;
             cin>>id;
             posCab=_archivoCabecera.buscarRegistro(id);
+             if (posCab < 0)
+            {
+                cout << "No existe un pedido con ese ID." << endl;
+                break;
+            }
             obj1=_archivoCabecera.leerRegistro(posCab);
+            if (obj1.getEstado() == false)
+            {
+                cout << "Ese pedido ya esta dado de baja." << endl;
+                break;
+            }
             obj1.setEstado(false);
             if (_archivoCabecera.modificarRegistro(obj1, posCab)){
                      cout<<"CABECERA DADO DE BAJA."<<endl;
