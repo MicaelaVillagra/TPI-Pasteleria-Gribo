@@ -117,7 +117,7 @@ void MenuPedidos::run(){
         {
             int id, posCab;
             CabeceraPedido obj1;
-            DetallePedido obj2, auxObj;
+            DetallePedido obj2;
             cout<<"INGRESE EL NUMERO DEL PEDIDO QUE QUIERE DAR DE BAJA: "<<endl;
             cin>>id;
             posCab=_archivoCabecera.buscarRegistro(id);
@@ -134,10 +134,10 @@ void MenuPedidos::run(){
 
             int cantReg = _archivoDetalle.contarRegistro();
             for (int i=0;i<cantReg;i++){
-                auxObj = _archivoDetalle.leerRegistro(i);
-                if (auxObj.getIDPedido()==id){
+                obj2 = _archivoDetalle.leerRegistro(i);
+                if (obj2.getIDPedido()==id){
                     obj2.setEstado(false);
-                    if (_archivoDetalle.modificarRegistro(obj2, i){
+                    if (_archivoDetalle.modificarRegistro(obj2, i)){
                         cout<<"DETALLE DADO DE BAJA"<<endl;
                     } else {
                         cout<<"NO SE PUDO DAR DE BAJA AL DETALLE."<<endl;
