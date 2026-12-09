@@ -46,7 +46,7 @@ void MenuPedidos::run(){
                     counter++;
                 }
             }
-            obj2.setIDPedido(counter);
+            obj2.setIDPedido(obj.getEstadoPedido());
             bool existePedido;
             int cantCabeceras, contIDDetalle=0;
             int posProd, repetir=0;
@@ -54,18 +54,7 @@ void MenuPedidos::run(){
                 contIDDetalle++;
                 obj2.setIDDetalle(contIDDetalle);
                 obj2.Cargar();
-                existePedido=false;
-                cantCabeceras=_archivoCabecera.contarRegistro();
-                for(int i=0; i<cantCabeceras; i++){
-                    cab=_archivoCabecera.leerRegistro(i);
-                    if(cab.getEstado() == true && cab.getIDPedido() == obj2.getIDPedido()){
-                        existePedido = true;
-                    }
-                }
-                if(existePedido == false){
-                    cout<<"No existe un pedido con ese ID"<<endl;
-                    break;
-                }
+
                 posProd=_archivoProductos.buscarRegistro(obj2.getIDProducto());
                 if(posProd < 0){
                     cout<<"No existe un producto con ese ID"<< endl;
