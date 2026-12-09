@@ -64,7 +64,7 @@ static void agregarCabecera(int idCab, int idPedido, int idEmp, int idCli,
     arc.grabarRegistro(cab);
 }
 
-// El precio del detalle se guarda como TOTAL de la linea (cantidad x precio unitario)
+// El precio del detalle se guarda como precio unitario
 static void agregarDetalle(int idDet, int idPedido, int idProd, int cant, float precioUnit){
     ArchivoDetallePedidos arc;
     DetallePedido det;
@@ -72,7 +72,7 @@ static void agregarDetalle(int idDet, int idPedido, int idProd, int cant, float 
     det.setIDPedido(idPedido);
     det.setIDProducto(idProd);
     det.setCantidad(cant);
-    det.setPrecio(cant * precioUnit);
+    det.setPrecio(precioUnit);
     det.setEstado(true);
     arc.grabarRegistro(det);
 }
